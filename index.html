@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TunisianStay - Find Houses & Hotels in Tunisia</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+     <section id="Home" class="">
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-umbrella-beach text-blue-500 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-blue-600">TunisianStay</span>
+                    </div>
+                    <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                        <a href="#Home" class="border-blue-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Home</a>
+                        <a href="#Houses" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Houses</a>
+                        <a href="#Hotels" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">Hotels</a>
+                        <a href="#About" class="border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">About</a>
+                    </div>
+                </div>
+                <div class="hidden sm:ml-6 sm:flex sm:items-center">
+                    <button class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm font-medium"><a href="sign.html">Sign In</a></button>
+                    <button class="ml-4 bg-white hover:bg-gray-100 text-blue-500 border border-blue-500 px-4 py-2 rounded-md text-sm font-medium"><a href="paiement.html">Payment  </a></button>
+                </div>
+                <div class="-mr-2 flex items-center sm:hidden">
+                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section with Search -->
+    <div class="relative bg-blue-600">
+        <div class="absolute inset-0">
+            <img class="w-full h-full object-cover" src="best.avif" alt="Tunisian landscape">
+            <div class="absolute inset-0 bg-blue-400 mix-blend-multiply" aria-hidden="true"></div>
+        </div>
+        <div class="relative max-w-7xl mx-auto py-24 px-4 sm:py-32 sm:px-6 lg:px-8">
+            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">Find Your Perfect Stay in Tunisia</h1>
+            <p class="mt-6 text-xl text-blue-100 max-w-3xl">Discover beautiful houses and hotels across Tunisia's most amazing locations</p>
+        </div>
+    </div>
+
+    <!-- Search Filters -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-10 z-10 relative">
+        <div class="bg-white rounded-lg shadow-xl p-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                    <label for="location" class="block text-sm font-medium text-gray-700">Location</label>
+                    <select id="location" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                        <option selected>All Tunisia</option>
+                        <option>Tunis</option>
+                        <option>Sousse</option>
+                        <option>Hammamet</option>
+                        <option>Djerba</option>
+                        <option>Sfax</option>
+                        <option>Bizerte</option>
+                        <option>Tozeur</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="dates" class="block text-sm font-medium text-gray-700">Dates</label>
+                    <input type="text" id="dates" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" placeholder="Select dates">
+                </div>
+                <div>
+                    <label for="type" class="block text-sm font-medium text-gray-700">Accommodation Type</label>
+                    <select id="type" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                        <option selected>All Types</option>
+                        <option>🏡 Entire House</option>
+                        <option>🏢 Apartment</option>
+                        <option>🏨 Hotel</option>
+                        <option>🛌 Room in House</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="budget" class="block text-sm font-medium text-gray-700">Max Price/Night</label>
+                    <select id="budget" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
+                        <option selected>Any Price</option>
+                        <option>Under 100 TND</option>
+                        <option>100-200 TND</option>
+                        <option>200-300 TND</option>
+                        <option>300-500 TND</option>
+                        <option>500+ TND</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+                <button class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-md text-sm font-medium">Search</button>
+            </div>
+        </div>
+    </div>
+    </section>
+
+   
+
+    <!-- Featured Houses -->
+     <section id="Houses" class="">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Featured Houses</h2>
+            <a href="#Houses" class="text-blue-500 hover:text-blue-700 font-medium">View all houses →</a>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- House 1 - Tunis -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="House in Tunis">
+                    <div class="absolute top-2 right-2 bg-white rounded-full p-2 shadow-md">
+                        <i class="far fa-heart text-gray-400"></i>
+                    </div>
+                    <div class="absolute bottom-2 left-2 bg-blue-500 text-white text-xs px-2 py-1 rounded">
+                        <i class="fas fa-star mr-1"></i> 4.8
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-lg mb-1">Modern Villa in Tunis</h3>
+                    <p class="text-gray-600 text-sm mb-2">Tunis, Tunisia</p>
+                    <p class="text-gray-700 mb-3">3 bedrooms • 2 bathrooms • 150m²</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-900">250 TND <span class="font-normal text-gray-600 text-sm">/ night</span></span>
+                        <button class="text-blue-500 hover:text-blue-700 font-medium">View</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- House 2 - Sousse -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="House in Sousse">
+                    <div class="absolute top-2 right-2 bg-white rounded-full p-2 shadow-md">
+                        <i class="far fa-heart text-gray-400"></i>
+                    </div>
+                    <div class="absolute bottom-2 left-2 bg-blue-500 text-white text-xs px-2 py-1 rounded">
+                        <i class="fas fa-star mr-1"></i> 4.6
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-lg mb-1">Beachfront House in Sousse</h3>
+                    <p class="text-gray-600 text-sm mb-2">Sousse, Tunisia</p>
+                    <p class="text-gray-700 mb-3">4 bedrooms • 3 bathrooms • 200m²</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-900">350 TND <span class="font-normal text-gray-600 text-sm">/ night</span></span>
+                        <button class="text-blue-500 hover:text-blue-700 font-medium">View</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- House 3 - Hammamet -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="House in Hammamet">
+                    <div class="absolute top-2 right-2 bg-white rounded-full p-2 shadow-md">
+                        <i class="far fa-heart text-gray-400"></i>
+                    </div>
+                    <div class="absolute bottom-2 left-2 bg-blue-500 text-white text-xs px-2 py-1 rounded">
+                        <i class="fas fa-star mr-1"></i> 4.9
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-lg mb-1">Luxury Villa in Hammamet</h3>
+                    <p class="text-gray-600 text-sm mb-2">Hammamet, Tunisia</p>
+                    <p class="text-gray-700 mb-3">5 bedrooms • 4 bathrooms • 300m²</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-900">500 TND <span class="font-normal text-gray-600 text-sm">/ night</span></span>
+                        <button class="text-blue-500 hover:text-blue-700 font-medium">View</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- House 4 - Djerba -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="House in Djerba">
+                    <div class="absolute top-2 right-2 bg-white rounded-full p-2 shadow-md">
+                        <i class="far fa-heart text-gray-400"></i>
+                    </div>
+                    <div class="absolute bottom-2 left-2 bg-blue-500 text-white text-xs px-2 py-1 rounded">
+                        <i class="fas fa-star mr-1"></i> 4.7
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-lg mb-1">Traditional House in Djerba</h3>
+                    <p class="text-gray-600 text-sm mb-2">Djerba, Tunisia</p>
+                    <p class="text-gray-700 mb-3">2 bedrooms • 1 bathroom • 90m²</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-900">180 TND <span class="font-normal text-gray-600 text-sm">/ night</span></span>
+                        <button class="text-blue-500 hover:text-blue-700 font-medium">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Featured Hotels -->
+     <section id="Hotels" class="">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">Featured Hotels</h2>
+            <a href="#Hotels" class="text-blue-500 hover:text-blue-700 font-medium">View all hotels →</a>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Hotel 1 - Tunis -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hotel in Tunis">
+                    <div class="absolute top-2 right-2 bg-white rounded-full p-2 shadow-md">
+                        <i class="far fa-heart text-gray-400"></i>
+                    </div>
+                    <div class="absolute bottom-2 left-2 bg-blue-500 text-white text-xs px-2 py-1 rounded">
+                        <i class="fas fa-star mr-1"></i> 4.5
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-lg mb-1">Laico Tunis Hotel</h3>
+                    <p class="text-gray-600 text-sm mb-2">Tunis, Tunisia</p>
+                    <p class="text-gray-700 mb-3">5-star • Pool • Spa</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-900">300 TND <span class="font-normal text-gray-600 text-sm">/ night</span></span>
+                        <button class="text-blue-500 hover:text-blue-700 font-medium">View</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hotel 2 - Sousse -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hotel in Sousse">
+                    <div class="absolute top-2 right-2 bg-white rounded-full p-2 shadow-md">
+                        <i class="far fa-heart text-gray-400"></i>
+                    </div>
+                    <div class="absolute bottom-2 left-2 bg-blue-500 text-white text-xs px-2 py-1 rounded">
+                        <i class="fas fa-star mr-1"></i> 4.3
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-lg mb-1">Mövenpick Resort Sousse</h3>
+                    <p class="text-gray-600 text-sm mb-2">Sousse, Tunisia</p>
+                    <p class="text-gray-700 mb-3">5-star • Beachfront • 3 Pools</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-900">400 TND <span class="font-normal text-gray-600 text-sm">/ night</span></span>
+                        <button class="text-blue-500 hover:text-blue-700 font-medium">View</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hotel 3 - Hammamet -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hotel in Hammamet">
+                    <div class="absolute top-2 right-2 bg-white rounded-full p-2 shadow-md">
+                        <i class="far fa-heart text-gray-400"></i>
+                    </div>
+                    <div class="absolute bottom-2 left-2 bg-blue-500 text-white text-xs px-2 py-1 rounded">
+                        <i class="fas fa-star mr-1"></i> 4.7
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-lg mb-1">The Sindbad Hotel</h3>
+                    <p class="text-gray-600 text-sm mb-2">Hammamet, Tunisia</p>
+                    <p class="text-gray-700 mb-3">4-star • Thalasso • Animation</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-900">350 TND <span class="font-normal text-gray-600 text-sm">/ night</span></span>
+                        <button class="text-blue-500 hover:text-blue-700 font-medium">View</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hotel 4 - Djerba -->
+            <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="relative">
+                    <img class="w-full h-48 object-cover" src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" alt="Hotel in Djerba">
+                    <div class="absolute top-2 right-2 bg-white rounded-full p-2 shadow-md">
+                        <i class="far fa-heart text-gray-400"></i>
+                    </div>
+                    <div class="absolute bottom-2 left-2 bg-blue-500 text-white text-xs px-2 py-1 rounded">
+                        <i class="fas fa-star mr-1"></i> 4.6
+                    </div>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold text-lg mb-1">Radisson Blu Palace</h3>
+                    <p class="text-gray-600 text-sm mb-2">Djerba, Tunisia</p>
+                    <p class="text-gray-700 mb-3">5-star • Luxury • Golf</p>
+                    <div class="flex justify-between items-center">
+                        <span class="font-bold text-gray-900">450 TND <span class="font-normal text-gray-600 text-sm">/ night</span></span>
+                        <button class="text-blue-500 hover:text-blue-700 font-medium">View</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    <!-- Property Types -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">Find by Property Type</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow duration-300">
+                <div class="text-4xl mb-3">🏡</div>
+                <h3 class="font-semibold text-lg mb-1">Entire Houses</h3>
+                <p class="text-gray-600 text-sm">1,234 properties</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow duration-300">
+                <div class="text-4xl mb-3">🏢</div>
+                <h3 class="font-semibold text-lg mb-1">Apartments</h3>
+                <p class="text-gray-600 text-sm">876 properties</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow duration-300">
+                <div class="text-4xl mb-3">🏨</div>
+                <h3 class="font-semibold text-lg mb-1">Hotels</h3>
+                <p class="text-gray-600 text-sm">543 properties</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6 text-center hover:shadow-lg transition-shadow duration-300">
+                <div class="text-4xl mb-3">🛌</div>
+                <h3 class="font-semibold text-lg mb-1">Rooms</h3>
+                <p class="text-gray-600 text-sm">321 properties</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Testimonials -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6">What Our Guests Say</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center mb-4">
+                    <div class="flex-shrink-0">
+                        <img class="h-10 w-10 rounded-full" src="https://randomuser.me/api/portraits/women/32.jpg" alt="Sarah">
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium text-gray-900">Sarah K.</p>
+                        <div class="flex">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-gray-600">"The beachfront house in Sousse was amazing! Perfect location and everything was clean and comfortable. Will definitely book again!"</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center mb-4">
+                    <div class="flex-shrink-0">
+                        <img class="h-10 w-10 rounded-full" src="https://randomuser.me/api/portraits/men/45.jpg" alt="Mohamed">
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium text-gray-900">Mohamed T.</p>
+                        <div class="flex">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-gray-600">"Great experience with TunisianStay. The booking process was easy and the property was exactly as described. Highly recommended!"</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center mb-4">
+                    <div class="flex-shrink-0">
+                        <img class="h-10 w-10 rounded-full" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emma">
+                    </div>
+                    <div class="ml-3">
+                        <p class="text-sm font-medium text-gray-900">Emma L.</p>
+                        <div class="flex">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-gray-600">"The traditional house in Djerba was charming and full of character. The host was very welcoming and helpful. Perfect cultural experience!"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="bg-blue-600 mt-12">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 lg:py-24">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-8 lg:items-center">
+                <div>
+                    <h2 class="text-3xl font-extrabold text-white sm:text-4xl">
+                        <span class="block">Own a property in Tunisia?</span>
+                        <span class="block text-blue-200">List it with us and earn money!</span>
+                    </h2>
+                    <p class="mt-3 max-w-3xl text-lg leading-6 text-blue-100">
+                        Join thousands of property owners who are earning extra income by renting their spaces to travelers.
+                    </p>
+                    <div class="mt-8 sm:flex">
+                        <div class="rounded-md shadow">
+                            <a href="#" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-blue-600 bg-white hover:bg-blue-50 md:py-4 md:text-lg md:px-10">
+                                List Your Property
+                            </a>
+                        </div>
+                        <div class="mt-3 rounded-md shadow sm:mt-0 sm:ml-3">
+                            <a href="#" class="w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-500 hover:bg-blue-400 md:py-4 md:text-lg md:px-10">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 lg:mt-0">
+                    <div class="bg-white rounded-lg shadow-xl overflow-hidden">
+                        <div class="p-6">
+                            <h3 class="text-lg font-medium text-gray-900">Property Owner Benefits</h3>
+                            <ul class="mt-4 space-y-4">
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0 text-blue-500">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <p class="ml-3 text-base text-gray-600">Set your own prices and availability</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0 text-blue-500">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <p class="ml-3 text-base text-gray-600">Secure payments and insurance</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0 text-blue-500">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <p class="ml-3 text-base text-gray-600">24/7 customer support</p>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0 text-blue-500">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <p class="ml-3 text-base text-gray-600">Marketing to millions of travelers</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+     <section id="About" class="">
+    <footer class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">About</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#About" class="text-base text-gray-300 hover:text-white">How it works</a></li>
+                        <li><a href="#About" class="text-base text-gray-300 hover:text-white">Careers</a></li>
+                        <li><a href="#About" class="text-base text-gray-300 hover:text-white">Press</a></li>
+                        <li><a href="#About" class="text-base text-gray-300 hover:text-white">Blog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Community</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Travel Stories</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Refer a friend</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Gift cards</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Host</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Host your home</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Host an experience</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Responsible hosting</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Support</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Help Center</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Safety information</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Cancellation options</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 border-t border-gray-700 pt-8 md:flex md:items-center md:justify-between">
+                <div class="flex space-x-6 md:order-2">
+                    <a href="#" class="text-gray-400 hover:text-gray-300">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gray-300">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-gray-300">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+                <p class="mt-8 text-base text-gray-400 md:mt-0 md:order-1">
+                    &copy; 2023 TunisianStay. All rights reserved.
+                </p>
+            </div>
+        </div>
+        </section>
+    </footer>
+
+    <script>
+        // Initialize Google Map
+        function initMap() {
+            const tunisia = { lat: 34, lng: 9 };
+            const map = new google.maps.Map(document.getElementById("map"), {
+                zoom: 6,
+                center: tunisia,
+            });
+        }
+            // Add markers for featured properties
+            const locations = [
+                {lat: 36.8, lng: 10.18, title: "Modern Villa in Tunis"},
+                {lat: 35.83, lng: 10.63, title: "Beachfront House in Sousse"},
+                {lat: 36.4, lng: 10.62, title: "Luxury Villa in Hammamet"},
+                {lat: 33.81, lng: 10.86, title: "Traditional House in Djerba"},
+                {lat: 36.8, lng: 10.17, title: "Laico Tunis Hotel"},
+                {lat: 35.82, lng: 10.63, title: "Mövenpick Resort Sousse"},
+                {lat: 36.4, lng: 10.61, title: "The Sindbad Hotel"},
+                {lat: 33}
+    ]
